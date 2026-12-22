@@ -21,6 +21,7 @@
 ///   inspect(i64, content="i64 16")
 /// }
 /// ```
+#derive(Eq)
 pub struct ConstantInt {
   // unique identifier for this value
   uid : UInt64
@@ -30,7 +31,7 @@ pub struct ConstantInt {
 
   // the value of this constant
   value : Int64
-} derive(Eq)
+}
 
 ///|
 fn ConstantInt::new(vty : &IntegerType, value : Int64) -> ConstantInt {
@@ -1159,6 +1160,7 @@ pub impl Show for ConstantInt with fn output(self, logger) {
 // ====================================================================
 
 ///|
+#derive(Eq)
 pub struct ConstantFP {
   // Unique identifier
   uid : UInt64
@@ -1168,7 +1170,7 @@ pub struct ConstantFP {
 
   // Value stored in this constant
   value : Double
-} derive(Eq)
+}
 
 ///|
 fn ConstantFP::new(vty : &FPType, value : Double) -> ConstantFP {
@@ -1762,6 +1764,7 @@ pub impl Show for ConstantFP with fn output(self, logger) {
 // ====================================================================
 
 ///|
+#derive(Eq)
 pub struct ConstantPointerNull {
 
   // Unique identifier
@@ -1769,7 +1772,7 @@ pub struct ConstantPointerNull {
 
   // Value type, must be a pointer type
   vty : PointerType
-} derive(Eq)
+}
 
 ///|
 fn ConstantPointerNull::new(
@@ -1833,6 +1836,7 @@ pub impl Show for ConstantPointerNull with fn output(self, logger) {
 // ====================================================================
 
 ///|
+#derive(Eq)
 pub struct ConstantArray {
   // Unique identifier
   uid : UInt64
@@ -1840,7 +1844,7 @@ pub struct ConstantArray {
   // Value type, must be an array type
   vty : ArrayType
   data : Either[Array[&Constant], NumberArrayEnum]
-} derive(Eq)
+}
 
 ///|
 //fn ConstantArray::newConstantArray(
@@ -2200,11 +2204,12 @@ pub impl Show for ConstantArray with fn output(self, logger) {
 // ====================================================================
 
 ///|
+#derive(Eq)
 pub struct ConstantVector {
   uid : UInt64
   vty : VectorType
   data : Either[Array[&Constant], NumberArrayEnum]
-} derive(Eq)
+}
 
 ///|
 //fn ConstantVector::newConstantVector(
@@ -2559,6 +2564,7 @@ pub impl Show for ConstantVector with fn output(self, logger) {
 ///   )
 /// }
 /// ```
+#derive(Eq)
 pub struct ConstantStruct {
   // Unique identifier
   uid : UInt64
@@ -2566,7 +2572,7 @@ pub struct ConstantStruct {
   // Value type, must be a struct type
   vty : StructType
   elements : Array[&Constant]
-} derive(Eq)
+}
 
 ///|
 pub fn ConstantStruct::new(
@@ -2776,6 +2782,7 @@ pub impl Show for ConstantStruct with fn output(self, logger) {
 // ====================================================================
 
 ///|
+#derive(Eq)
 pub struct ConstantString {
   // unique identifier for this value
   uid : UInt64
@@ -2785,7 +2792,7 @@ pub struct ConstantString {
 
   // the value of this constant
   data : String
-} derive(Eq)
+}
 
 ///|
 fn ConstantString::new(ctx : Context, data : String) -> ConstantString {

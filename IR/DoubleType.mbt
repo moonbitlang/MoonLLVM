@@ -4,9 +4,10 @@
 
 ///|
 /// DoubleType
+#derive(Eq, Hash)
 pub struct DoubleType {
   ctx : Context
-} derive(Eq, Hash)
+}
 
 ///|
 /// Create a DoubleType

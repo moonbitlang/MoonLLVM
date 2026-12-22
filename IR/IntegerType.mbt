@@ -66,13 +66,14 @@ impl IntegerType with fn getExtendedType(self) -> &IntegerType? {
 }
 
 ///|
+#derive(Eq, Hash)
 pub enum IntegerTypeEnum {
   Int1Type(Int1Type)
   Int8Type(Int8Type)
   Int16Type(Int16Type)
   Int32Type(Int32Type)
   Int64Type(Int64Type)
-} derive(Eq, Hash)
+}
 
 ///|
 pub fn IntegerTypeEnum::asIntegerTypeClass(

@@ -151,10 +151,11 @@
 // ====================================================
 
 ///|
+#derive(Eq, Hash)
 enum FloatingEnum {
   Float(Float)
   Double(Double)
-} derive(Eq, Hash)
+}
 
 ///|
 //fn FloatingEnum::asClass(self : FloatingEnum) -> &Floating {
@@ -204,12 +205,13 @@ pub impl Floating for Double with fn to_float64(self) {
 // ====================================================
 
 ///|
+#derive(Eq, Hash)
 enum SignedEnum {
   Int8(Int8)
   Int16(Int16)
   Int32(Int32)
   Int64(Int64)
-} derive(Eq, Hash)
+}
 
 ///|
 //fn SignedEnum::convert_to_int64(self : SignedEnum) -> Int64 {
@@ -262,12 +264,13 @@ pub impl Signed for Int64 with fn asEnum(self) {
 // ====================================================
 
 ///|
+#derive(Eq, Hash)
 enum UnSignedEnum {
   UInt8(UInt8)
   UInt16(UInt16)
   UInt32(UInt32)
   UInt64(UInt64)
-} derive(Eq, Hash)
+}
 
 ///|
 fn UnSignedEnum::convert_to_uint64(self : UnSignedEnum) -> UInt64 {

@@ -17,11 +17,12 @@
 ///   inspect(vecty.getElementType(), content="float")
 /// }
 /// ```
+#derive(Eq, Hash)
 pub struct ScalableVectorType {
   ctx : Context
   elementType : &Type
   elementCount : Int32
-} derive(Eq, Hash)
+}
 
 ///|
 /// Create a ScalableVectorType.

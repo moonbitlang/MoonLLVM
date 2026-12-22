@@ -18,12 +18,13 @@
 ///   inspect(fty, content="void (i32, float, double)")
 /// }
 /// ```
+#derive(Eq, Hash)
 pub struct FunctionType {
   ctx : Context
   returnType : &Type
   paramTypes : Array[&Type]
   isVarArg : Bool
-} derive(Eq, Hash)
+}
 
 ///|
 /// Create a FunctionType

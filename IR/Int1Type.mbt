@@ -13,9 +13,10 @@
 ///   inspect(ctx.getInt1Ty(), content="i1")
 /// }
 /// ```
+#derive(Eq, Hash)
 pub struct Int1Type {
   ctx : Context
-} derive(Eq, Hash)
+}
 
 ///|
 fn Int1Type::new(ctx : Context) -> Int1Type {

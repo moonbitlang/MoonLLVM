@@ -1,8 +1,9 @@
 ///|
+#derive(Eq, Compare, Hash)
 pub(all) struct Mem {
   base : Reg
   offset : Int64
-} derive(Eq, Compare, Hash)
+}
 
 ///|
 pub impl Show for Mem with fn output(self, logger) {
@@ -15,6 +16,7 @@ pub impl Show for Mem with fn output(self, logger) {
 }
 
 ///|
+#derive(Eq, Compare, Hash)
 pub(all) enum Reg {
   // General purpose registers (64-bit names)
   X0 // Parameter/result register
@@ -50,9 +52,10 @@ pub(all) enum Reg {
   X30 // Link register
   SP // Stack pointer
   XZR // Zero register
-} derive(Eq, Compare, Hash)
+}
 
 ///|
+#derive(Eq, Compare, Hash)
 pub(all) enum WReg {
   // General purpose registers (32-bit names)
   W0 // Parameter/result register
@@ -87,7 +90,7 @@ pub(all) enum WReg {
   W29 // Frame pointer
   W30 // Link register
   WZR // Zero register
-} derive(Eq, Compare, Hash)
+}
 
 ///|
 pub impl Show for Reg with fn output(self, logger) {
@@ -214,6 +217,7 @@ pub impl Show for WReg with fn output(self, logger) {
 
 ///|
 /// ARM64 floating point register
+#derive(Eq, Compare, Hash)
 pub(all) enum FReg {
   D0 // Parameter/result register
   D1 // Parameter register
@@ -279,7 +283,7 @@ pub(all) enum FReg {
   S29 // 32-bit floating point register (alias for D29)
   S30 // 32-bit floating point register (alias for D30)
   S31 // 32-bit floating point register (alias for D31)
-} derive(Eq, Compare, Hash)
+}
 
 ///|
 pub impl Show for FReg with fn output(self, logger) {

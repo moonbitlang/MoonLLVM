@@ -4,9 +4,10 @@
 
 ///|
 /// FP128Ty
+#derive(Eq, Hash)
 pub struct FP128Type {
   ctx : Context
-} derive(Eq, Hash)
+}
 
 ///|
 /// Create a FP128Ty.

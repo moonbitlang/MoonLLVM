@@ -1,4 +1,5 @@
 ///|
+#derive(Hash, Eq)
 pub(all) enum IRegister {
   VReg(Int32) // Virtual Register
   AReg(Int32) // Argument Register (after grouping)
@@ -8,7 +9,7 @@ pub(all) enum IRegister {
   FramePtr // Frame Pointer
   FramePtrPrim // Fake Frame Pointer used in prologue/epilogue
   ReturnAddr // Return Address
-} derive(Hash, Eq)
+}
 
 ///|
 pub impl Show for IRegister with fn output(self, logger) {
@@ -26,12 +27,13 @@ pub impl Show for IRegister with fn output(self, logger) {
 }
 
 ///|
+#derive(Hash, Eq)
 pub(all) enum FRegister {
   VFReg(Int32) // Virtual Float Register
   FAReg(Int32) // Float Argument Register (after grouping)
   FTReg(Int32) // Float Temporary Register (after grouping)
   FSReg(Int32) // Float Saved Register (after grouping)
-} derive(Hash, Eq)
+}
 
 ///|
 pub impl Show for FRegister with fn output(self, logger) {
@@ -45,6 +47,7 @@ pub impl Show for FRegister with fn output(self, logger) {
 }
 
 ///|
+#derive(Hash, Eq)
 pub(all) enum Operand {
   IRegister(IRegister)
   FRegister(FRegister)
@@ -57,7 +60,7 @@ pub(all) enum Operand {
   Imm(Int64) // Immediate Value
   FImm(Double) // Floating Point Immediate Value
   Label(String) // Label
-} derive(Hash, Eq)
+}
 
 ///|
 fn Operand::is_fp_operand(self : Self) -> Bool {

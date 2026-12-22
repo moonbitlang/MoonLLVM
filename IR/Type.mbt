@@ -1,4 +1,5 @@
 ///|
+#derive(Eq, Hash)
 pub enum TypeEnum {
   HalfType(HalfType)
   BFloatType(BFloatType)
@@ -20,7 +21,7 @@ pub enum TypeEnum {
   VectorType(VectorType)
   ScalableVectorType(ScalableVectorType)
   PointerType(PointerType)
-} derive(Eq, Hash)
+}
 
 ///|
 pub fn TypeEnum::asTypeClass(self : TypeEnum) -> &Type {

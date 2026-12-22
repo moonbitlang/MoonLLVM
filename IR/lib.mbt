@@ -27,34 +27,44 @@ fn ValueUIDAssigner::assign(self : ValueUIDAssigner) -> UInt64 {
 // ====================================================
 
 ///|
-pub struct Int8Array(Array[Int8]) derive(Eq, Hash)
+#derive(Eq, Hash)
+pub struct Int8Array(Array[Int8])
 
 ///|
-pub struct Int16Array(Array[Int16]) derive(Eq, Hash)
+#derive(Eq, Hash)
+pub struct Int16Array(Array[Int16])
 
 ///|
-pub struct Int32Array(Array[Int32]) derive(Eq, Hash)
+#derive(Eq, Hash)
+pub struct Int32Array(Array[Int32])
 
 ///|
-pub struct Int64Array(Array[Int64]) derive(Eq, Hash)
+#derive(Eq, Hash)
+pub struct Int64Array(Array[Int64])
 
 ///|
-pub struct UInt8Array(Array[UInt8]) derive(Eq, Hash)
+#derive(Eq, Hash)
+pub struct UInt8Array(Array[UInt8])
 
 ///|
-pub struct UInt16Array(Array[UInt16]) derive(Eq, Hash)
+#derive(Eq, Hash)
+pub struct UInt16Array(Array[UInt16])
 
 ///|
-pub struct UInt32Array(Array[UInt32]) derive(Eq, Hash)
+#derive(Eq, Hash)
+pub struct UInt32Array(Array[UInt32])
 
 ///|
-pub struct UInt64Array(Array[UInt64]) derive(Eq, Hash)
+#derive(Eq, Hash)
+pub struct UInt64Array(Array[UInt64])
 
 ///|
-pub struct FloatArray(Array[Float]) derive(Eq, Hash)
+#derive(Eq, Hash)
+pub struct FloatArray(Array[Float])
 
 ///|
-pub struct DoubleArray(Array[Double]) derive(Eq, Hash)
+#derive(Eq, Hash)
+pub struct DoubleArray(Array[Double])
 
 ///|
 pub fn Int8Array::from(data : Array[Int8]) -> Int8Array {
@@ -227,6 +237,7 @@ pub fn DoubleArray::length(self : DoubleArray) -> Int32 {
 }
 
 ///|
+#derive(Eq, Hash)
 pub enum NumberArrayEnum {
   Int8Array(Int8Array)
   Int16Array(Int16Array)
@@ -238,7 +249,7 @@ pub enum NumberArrayEnum {
   UInt64Array(UInt64Array)
   FloatArray(FloatArray)
   DoubleArray(DoubleArray)
-} derive(Eq, Hash)
+}
 
 ///|
 //fn NumberArrayEnum::length(self : NumberArrayEnum) -> Int {

@@ -14,6 +14,7 @@ impl PrimitiveType with fn getBitWidth(self) -> Int32 {
 }
 
 ///|
+#derive(Eq)
 pub enum PrimitiveTypeEnum {
   HalfType(HalfType)
   BFloatType(BFloatType)
@@ -25,7 +26,7 @@ pub enum PrimitiveTypeEnum {
   Int16Type(Int16Type)
   Int32Type(Int32Type)
   Int64Type(Int64Type)
-} derive(Eq)
+}
 
 ///|
 pub fn PrimitiveTypeEnum::getBitWidth(self : PrimitiveTypeEnum) -> Int32 {

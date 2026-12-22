@@ -13,9 +13,10 @@
 ///   inspect(ctx.getInt8Ty(), content="i8")
 /// }
 /// ```
+#derive(Eq, Hash)
 pub struct Int8Type {
   ctx : Context
-} derive(Eq, Hash)
+}
 
 ///|
 fn Int8Type::new(ctx : Context) -> Int8Type {

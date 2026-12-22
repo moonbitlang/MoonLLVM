@@ -471,11 +471,12 @@ pub impl Hash for &Value with fn hash_combine(self, hasher) {
 ///
 /// users of %1 : [%2]
 /// uses of %1 : []
+#derive(Eq)
 struct ValueBase {
   uid : UInt64
   vty : &Type
   users : Array[&User]
-} derive(Eq)
+}
 
 ///|
 //fn ValueBase::new(vty : &Type, users~ : Array[&Value] = []) -> ValueBase {
@@ -494,9 +495,10 @@ pub trait NamedValue: Value {}
 // =======================================================
 
 ///|
+#derive(Eq)
 struct UserBase {
   operands : Array[&Value]
-} derive(Eq)
+}
 
 ///|
 //pub fn UserBase::new(operands~ : Array[&Value] = []) -> UserBase {
@@ -820,6 +822,7 @@ pub enum UnaryInstEnum {
 // =======================================================
 
 ///|
+#derive(Eq)
 pub enum ConstantEnum {
   ConstantInt(ConstantInt)
   ConstantFP(ConstantFP)
@@ -828,7 +831,7 @@ pub enum ConstantEnum {
   ConstantVector(ConstantVector)
   ConstantString(ConstantString)
   ConstantStruct(ConstantStruct)
-} derive(Eq)
+}
 
 ///|
 pub trait Constant: Value {

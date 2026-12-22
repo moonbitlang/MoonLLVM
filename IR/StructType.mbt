@@ -20,6 +20,7 @@
 ///   inspect(sty.full_info(), content="%bar = type <{ i8, i16 }>")
 /// }
 /// ```
+#derive(Hash)
 pub struct StructType {
   ctx : Context
   priv mut name : String?
@@ -29,7 +30,7 @@ pub struct StructType {
   //priv mut containsScalableVector: Bool
   //priv mut containsNonGlobalTargetExtType: Bool
   //priv mut containsNonLocalTargetExtType: Bool
-} derive(Hash)
+}
 
 ///|
 /// Create a StructType.

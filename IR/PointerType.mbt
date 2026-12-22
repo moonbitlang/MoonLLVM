@@ -4,7 +4,8 @@
 
 ///|
 /// Memory address space of a pointer type.
-pub struct AddressSpace(UInt32) derive(Hash, Eq, Default)
+#derive(Hash, Eq, Default)
+pub struct AddressSpace(UInt32)
 
 ///|
 pub fn AddressSpace::new(v : UInt32) -> AddressSpace {
@@ -32,10 +33,11 @@ pub fn AddressSpace::new(v : UInt32) -> AddressSpace {
 ///   assert_false(@IR.PointerType::isLoadableOrStorableType(voidty))
 /// }
 /// ```
+#derive(Eq, Hash)
 pub struct PointerType {
   ctx : Context
   addressSpace : AddressSpace
-} derive(Eq, Hash)
+}
 
 ///|
 fn PointerType::new(ctx : Context, addressSpace~ : AddressSpace) -> PointerType {

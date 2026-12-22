@@ -3,6 +3,7 @@
 // =======================================================
 
 ///|
+#derive(Hash, Eq)
 pub(all) enum AtomicOrdering {
   NotAtomic
   Unordered
@@ -11,7 +12,7 @@ pub(all) enum AtomicOrdering {
   Release
   AcquireRelease
   SequentiallyConsistent
-} derive(Hash, Eq)
+}
 
 ///|
 pub impl Show for AtomicOrdering with fn output(self, logger) {

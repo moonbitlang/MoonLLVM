@@ -1,5 +1,6 @@
 ///|
-pub struct UInt8(Byte) derive(Eq, Hash, Compare)
+#derive(Eq, Hash, Compare)
+pub struct UInt8(Byte)
 
 ///|
 pub let max_value : UInt8 = 255

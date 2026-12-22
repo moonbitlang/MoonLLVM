@@ -14,12 +14,13 @@ impl AggregateType with fn getIndexedType(self, idxs : ArrayView[Int32]) -> &Typ
 }
 
 ///|
+#derive(Eq)
 pub enum AggregateTypeEnum {
   StructType(StructType)
   ArrayType(ArrayType)
   VectorType(VectorType)
   ScalableVectorType(ScalableVectorType)
-} derive(Eq)
+}
 
 ///|
 pub fn AggregateTypeEnum::toTypeEnum(self : AggregateTypeEnum) -> TypeEnum {

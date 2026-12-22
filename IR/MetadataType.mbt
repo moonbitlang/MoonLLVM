@@ -3,9 +3,10 @@
 // ====================================================================
 
 ///|
+#derive(Eq, Hash)
 pub struct MetadataType {
   ctx : Context
-} derive(Eq, Hash)
+}
 
 ///|
 /// Create a MetadataTy.

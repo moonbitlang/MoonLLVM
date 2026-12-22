@@ -16,13 +16,14 @@ impl Eq for &FPType with fn equal(self, other) {
 }
 
 ///|
+#derive(Eq)
 pub enum FPTypeEnum {
   HalfType(HalfType)
   BFloatType(BFloatType)
   FloatType(FloatType)
   DoubleType(DoubleType)
   FP128Type(FP128Type)
-} derive(Eq)
+}
 
 ///|
 pub fn FPTypeEnum::asTypeClass(self : FPTypeEnum) -> &Type {

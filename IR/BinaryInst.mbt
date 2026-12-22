@@ -3,6 +3,7 @@
 // =======================================================
 
 ///|
+#derive(Hash, Eq)
 pub enum BinaryOps {
   // Standard binary operators.
   Add
@@ -25,7 +26,7 @@ pub enum BinaryOps {
   And
   Or
   Xor
-} derive(Hash, Eq)
+}
 
 ///|
 pub impl Show for BinaryOps with fn output(self, logger) {
@@ -53,6 +54,7 @@ pub impl Show for BinaryOps with fn output(self, logger) {
 }
 
 ///|
+#derive(Hash, Eq)
 pub enum BinaryOpFlags {
 
   // Only add, sub, mul, and shl
@@ -66,7 +68,7 @@ pub enum BinaryOpFlags {
 
   // Only Or could have Disjoint flag.
   //Disjoint
-} derive(Hash, Eq)
+}
 
 ///|
 pub impl Show for BinaryOpFlags with fn output(self, logger) {
@@ -80,6 +82,7 @@ pub impl Show for BinaryOpFlags with fn output(self, logger) {
 }
 
 ///|
+#derive(Hash, Eq)
 pub(all) enum FastMathFlag {
   AllowReassoc
   NoNaNs
@@ -88,7 +91,7 @@ pub(all) enum FastMathFlag {
   AllowReciprocal
   AllowContract
   ApproxFunc
-} derive(Hash, Eq)
+}
 
 ///|
 pub impl Show for FastMathFlag with fn output(self, logger) {

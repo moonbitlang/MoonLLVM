@@ -13,9 +13,10 @@
 ///   inspect(ctx.getInt16Ty(), content="i16")
 /// }
 /// ```
+#derive(Eq, Hash)
 pub struct Int16Type {
   ctx : Context
-} derive(Eq, Hash)
+}
 
 ///|
 fn Int16Type::new(ctx : Context) -> Int16Type {

@@ -3,6 +3,7 @@
 // =======================================================
 
 ///|
+#derive(Hash, Eq)
 pub(all) enum CastOps {
   Trunc
   ZExt
@@ -17,7 +18,7 @@ pub(all) enum CastOps {
   IntToPtr
   BitCast
   //AddrSpaceCast
-} derive(Hash, Eq)
+}
 
 ///|
 pub impl Show for CastOps with fn output(self, logger) {

@@ -1,5 +1,6 @@
 ///|
-struct Align(UInt64) derive(Eq)
+#derive(Eq)
+struct Align(UInt64)
 
 ///|
 pub fn Align::new(v : UInt64) -> Align {

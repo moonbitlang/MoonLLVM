@@ -13,9 +13,10 @@
 ///   inspect(ctx.getInt32Ty(), content="i32")
 /// }
 /// ```
+#derive(Eq, Hash)
 pub struct Int32Type {
   ctx : Context
-} derive(Eq, Hash)
+}
 
 ///|
 fn Int32Type::new(ctx : Context) -> Int32Type {
