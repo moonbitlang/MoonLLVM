@@ -9,7 +9,8 @@ pub let min_value : Int8
 // Errors
 
 // Types and methods
-pub struct Int8(Int32) derive(Compare, Eq, Hash)
+#derive(Compare, Eq, Hash)
+pub struct Int8(Int32)
 pub fn Int8::add(Self, Self) -> Self
 pub fn Int8::compare(Self, Self) -> Int32
 pub fn Int8::div(Self, Self) -> Self

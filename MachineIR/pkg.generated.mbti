@@ -139,6 +139,7 @@ pub fn BasicBlock::update_live_out(Self, @set.Set[Operand]) -> Bool
 pub impl Eq for BasicBlock
 pub impl Show for BasicBlock
 
+#derive(Eq)
 pub(all) enum BranchOpCode {
   Beq
   Bne
@@ -151,13 +152,14 @@ pub(all) enum BranchOpCode {
   Bltu
   Bleu
   Jmp
-} derive(Eq)
+}
 pub fn BranchOpCode::equal(Self, Self) -> Bool
 pub fn BranchOpCode::not_equal(Self, Self) -> Bool
 pub fn BranchOpCode::output(Self, &Logger) -> Unit
 pub fn BranchOpCode::to_string(Self) -> String
 pub impl Show for BranchOpCode
 
+#derive(Eq)
 pub(all) enum CastOpCode {
   Trunc(Int32, Int32)
   ZExt(Int32, Int32)
@@ -168,20 +170,21 @@ pub(all) enum CastOpCode {
   FPToUI(Int32, Int32)
   SIToFP(Int32, Int32)
   UIToFP(Int32, Int32)
-} derive(Eq)
+}
 pub fn CastOpCode::equal(Self, Self) -> Bool
 pub fn CastOpCode::not_equal(Self, Self) -> Bool
 pub fn CastOpCode::output(Self, &Logger) -> Unit
 pub fn CastOpCode::to_string(Self) -> String
 pub impl Show for CastOpCode
 
+#derive(Eq)
 pub(all) enum FBinaryOpCode {
   FAdd
   FSub
   FMul
   FDiv
   FRem
-} derive(Eq)
+}
 pub fn FBinaryOpCode::equal(Self, Self) -> Bool
 pub fn FBinaryOpCode::is_commutative(Self) -> Bool
 pub fn FBinaryOpCode::not_equal(Self, Self) -> Bool
@@ -189,6 +192,7 @@ pub fn FBinaryOpCode::output(Self, &Logger) -> Unit
 pub fn FBinaryOpCode::to_string(Self) -> String
 pub impl Show for FBinaryOpCode
 
+#derive(Eq)
 pub(all) enum FCmpOpCode {
   Feq
   Fne
@@ -196,19 +200,20 @@ pub(all) enum FCmpOpCode {
   Fge
   Flt
   Fle
-} derive(Eq)
+}
 pub fn FCmpOpCode::equal(Self, Self) -> Bool
 pub fn FCmpOpCode::not_equal(Self, Self) -> Bool
 pub fn FCmpOpCode::output(Self, &Logger) -> Unit
 pub fn FCmpOpCode::to_string(Self) -> String
 pub impl Show for FCmpOpCode
 
+#derive(Eq, Hash)
 pub(all) enum FRegister {
   VFReg(Int32)
   FAReg(Int32)
   FTReg(Int32)
   FSReg(Int32)
-} derive(Eq, Hash)
+}
 pub fn FRegister::equal(Self, Self) -> Bool
 pub fn FRegister::hash(Self) -> Int32
 pub fn FRegister::hash_combine(Self, Hasher) -> Unit
@@ -217,9 +222,10 @@ pub fn FRegister::output(Self, &Logger) -> Unit
 pub fn FRegister::to_string(Self) -> String
 pub impl Show for FRegister
 
+#derive(Eq)
 pub(all) enum FUnaryOpCode {
   FNeg
-} derive(Eq)
+}
 pub fn FUnaryOpCode::equal(Self, Self) -> Bool
 pub fn FUnaryOpCode::not_equal(Self, Self) -> Bool
 pub fn FUnaryOpCode::output(Self, &Logger) -> Unit
@@ -304,6 +310,7 @@ pub(all) enum GlobalValueData {
   Byte(Byte)
 }
 
+#derive(Eq)
 pub(all) enum IBinaryOpCode {
   Add
   Sub
@@ -316,7 +323,7 @@ pub(all) enum IBinaryOpCode {
   Shl
   LShr
   AShr
-} derive(Eq)
+}
 pub fn IBinaryOpCode::equal(Self, Self) -> Bool
 pub fn IBinaryOpCode::is_commutative(Self) -> Bool
 pub fn IBinaryOpCode::not_equal(Self, Self) -> Bool
@@ -324,6 +331,7 @@ pub fn IBinaryOpCode::output(Self, &Logger) -> Unit
 pub fn IBinaryOpCode::to_string(Self) -> String
 pub impl Show for IBinaryOpCode
 
+#derive(Eq)
 pub(all) enum ICmpOpCode {
   Eq
   Ne
@@ -335,7 +343,7 @@ pub(all) enum ICmpOpCode {
   Geu
   Ltu
   Leu
-} derive(Eq)
+}
 pub fn ICmpOpCode::equal(Self, Self) -> Bool
 pub fn ICmpOpCode::not_equal(Self, Self) -> Bool
 pub fn ICmpOpCode::output(Self, &Logger) -> Unit
@@ -404,6 +412,7 @@ pub fn IRBuilder::build_ui_to_fp(Self, from_ty_size~ : Int32, to_ty_size~ : Int3
 pub fn IRBuilder::build_zext(Self, from_ty_size~ : Int32, to_ty_size~ : Int32, dst~ : IRegister, src~ : IRegister, loc~ : SourceLoc) -> Instruction raise MIRError
 pub fn IRBuilder::new(Function, BasicBlock) -> Self
 
+#derive(Eq, Hash)
 pub(all) enum IRegister {
   VReg(Int32)
   AReg(Int32)
@@ -413,7 +422,7 @@ pub(all) enum IRegister {
   FramePtr
   FramePtrPrim
   ReturnAddr
-} derive(Eq, Hash)
+}
 pub fn IRegister::equal(Self, Self) -> Bool
 pub fn IRegister::hash(Self) -> Int32
 pub fn IRegister::hash_combine(Self, Hasher) -> Unit
@@ -422,9 +431,10 @@ pub fn IRegister::output(Self, &Logger) -> Unit
 pub fn IRegister::to_string(Self) -> String
 pub impl Show for IRegister
 
+#derive(Eq)
 pub(all) enum IUnaryOpCode {
   Not
-} derive(Eq)
+}
 pub fn IUnaryOpCode::equal(Self, Self) -> Bool
 pub fn IUnaryOpCode::not_equal(Self, Self) -> Bool
 pub fn IUnaryOpCode::output(Self, &Logger) -> Unit
@@ -523,6 +533,7 @@ pub fn Module::translate_llvm_global_constant(Self, String, &@IR.Constant) -> Un
 pub fn Module::translate_llvm_module(Self, @IR.Module) -> Unit raise MIRError
 pub impl Show for Module
 
+#derive(Eq)
 pub(all) enum OpCode {
   IBinary(IBinaryOpCode, Int32)
   IUnary(IUnaryOpCode, Int32)
@@ -546,7 +557,7 @@ pub(all) enum OpCode {
   Ret
   Nop
   Intrinsic(String)
-} derive(Eq)
+}
 pub fn OpCode::equal(Self, Self) -> Bool
 pub fn OpCode::is_terminator(Self) -> Bool
 pub fn OpCode::not_equal(Self, Self) -> Bool
@@ -554,6 +565,7 @@ pub fn OpCode::output(Self, &Logger) -> Unit
 pub fn OpCode::to_string(Self) -> String
 pub impl Show for OpCode
 
+#derive(Eq, Hash)
 pub(all) enum Operand {
   IRegister(IRegister)
   FRegister(FRegister)
@@ -563,7 +575,7 @@ pub(all) enum Operand {
   Imm(Int64)
   FImm(Double)
   Label(String)
-} derive(Eq, Hash)
+}
 pub fn Operand::equal(Self, Self) -> Bool
 pub fn Operand::hash(Self) -> Int32
 pub fn Operand::hash_combine(Self, Hasher) -> Unit

@@ -37,7 +37,8 @@ pub fn AbstractTypeEnum::output(Self, &Logger) -> Unit
 pub fn AbstractTypeEnum::to_string(Self) -> String
 pub impl Show for AbstractTypeEnum
 
-pub struct AddressSpace(UInt32) derive(Default, Eq, Hash)
+#derive(Default, Eq, Hash)
+pub struct AddressSpace(UInt32)
 pub fn AddressSpace::default() -> Self
 pub fn AddressSpace::equal(Self, Self) -> Bool
 pub fn AddressSpace::hash(Self) -> Int32
@@ -48,12 +49,13 @@ pub fn AddressSpace::output(Self, &Logger) -> Unit
 pub fn AddressSpace::to_string(Self) -> String
 pub impl Show for AddressSpace
 
+#derive(Eq)
 pub enum AggregateTypeEnum {
   StructType(StructType)
   ArrayType(ArrayType)
   VectorType(VectorType)
   ScalableVectorType(ScalableVectorType)
-} derive(Eq)
+}
 pub fn AggregateTypeEnum::asTypeClass(Self) -> &Type
 pub fn AggregateTypeEnum::equal(Self, Self) -> Bool
 pub fn AggregateTypeEnum::getIndexedType(Self, ArrayView[Int32]) -> &Type?
@@ -63,7 +65,8 @@ pub fn AggregateTypeEnum::toTypeEnum(Self) -> TypeEnum
 pub fn AggregateTypeEnum::to_string(Self) -> String
 pub impl Show for AggregateTypeEnum
 
-type Align derive(Eq)
+#derive(Eq)
+type Align
 pub fn Align::equal(Self, Self) -> Bool
 pub fn Align::new(UInt64) -> Self
 pub fn Align::not_equal(Self, Self) -> Bool
@@ -167,11 +170,12 @@ pub fn Argument::user_empty(Self) -> Bool
 pub impl Value for Argument
 pub impl Show for Argument
 
+#derive(Eq, Hash)
 pub struct ArrayType {
   ctx : Context
   elementType : &Type
   elementCount : Int32
-} derive(Eq, Hash)
+}
 pub fn ArrayType::asAggregateTypeEnum(Self) -> AggregateTypeEnum
 pub fn ArrayType::asTypeEnum(Self) -> TypeEnum
 pub fn ArrayType::canLosslesslyBitCastTo(Self, &Type) -> Bool
@@ -217,6 +221,7 @@ pub impl AggregateType for ArrayType
 pub impl Type for ArrayType
 pub impl Show for ArrayType
 
+#derive(Eq, Hash)
 pub(all) enum AtomicOrdering {
   NotAtomic
   Unordered
@@ -225,7 +230,7 @@ pub(all) enum AtomicOrdering {
   Release
   AcquireRelease
   SequentiallyConsistent
-} derive(Eq, Hash)
+}
 pub fn AtomicOrdering::equal(Self, Self) -> Bool
 pub fn AtomicOrdering::hash(Self) -> Int32
 pub fn AtomicOrdering::hash_combine(Self, Hasher) -> Unit
@@ -236,9 +241,10 @@ pub impl Show for AtomicOrdering
 
 type AttributeSet
 
+#derive(Eq, Hash)
 pub struct BFloatType {
   ctx : Context
-} derive(Eq, Hash)
+}
 pub fn BFloatType::asFPTypeEnum(Self) -> FPTypeEnum
 pub fn BFloatType::asPrimitiveTypeEnum(Self) -> PrimitiveTypeEnum
 pub fn BFloatType::asTypeEnum(Self) -> TypeEnum
@@ -402,11 +408,12 @@ pub impl User for BinaryInst
 pub impl Value for BinaryInst
 pub impl Show for BinaryInst
 
+#derive(Eq, Hash)
 pub enum BinaryOpFlags {
   NoUnsignedWrap
   NoSignedWrap
   Exact
-} derive(Eq, Hash)
+}
 pub fn BinaryOpFlags::equal(Self, Self) -> Bool
 pub fn BinaryOpFlags::hash(Self) -> Int32
 pub fn BinaryOpFlags::hash_combine(Self, Hasher) -> Unit
@@ -415,6 +422,7 @@ pub fn BinaryOpFlags::output(Self, &Logger) -> Unit
 pub fn BinaryOpFlags::to_string(Self) -> String
 pub impl Show for BinaryOpFlags
 
+#derive(Eq, Hash)
 pub enum BinaryOps {
   Add
   FAdd
@@ -434,7 +442,7 @@ pub enum BinaryOps {
   And
   Or
   Xor
-} derive(Eq, Hash)
+}
 pub fn BinaryOps::equal(Self, Self) -> Bool
 pub fn BinaryOps::hash(Self) -> Int32
 pub fn BinaryOps::hash_combine(Self, Hasher) -> Unit
@@ -643,6 +651,7 @@ pub impl User for CastInst
 pub impl Value for CastInst
 pub impl Show for CastInst
 
+#derive(Eq, Hash)
 pub(all) enum CastOps {
   Trunc
   ZExt
@@ -656,7 +665,7 @@ pub(all) enum CastOps {
   PtrToInt
   IntToPtr
   BitCast
-} derive(Eq, Hash)
+}
 pub fn CastOps::equal(Self, Self) -> Bool
 pub fn CastOps::hash(Self) -> Int32
 pub fn CastOps::hash_combine(Self, Hasher) -> Unit
@@ -665,11 +674,12 @@ pub fn CastOps::output(Self, &Logger) -> Unit
 pub fn CastOps::to_string(Self) -> String
 pub impl Show for CastOps
 
+#derive(Eq)
 pub struct ConstantArray {
   uid : UInt64
   vty : ArrayType
   data : @either.Either[Array[&Constant], NumberArrayEnum]
-} derive(Eq)
+}
 pub fn ConstantArray::addUser(Self, &User) -> Unit
 pub fn ConstantArray::asConstantEnum(Self) -> ConstantEnum
 pub fn ConstantArray::asValueEnum(Self) -> ValueEnum
@@ -701,6 +711,7 @@ pub impl Constant for ConstantArray
 pub impl Value for ConstantArray
 pub impl Show for ConstantArray
 
+#derive(Eq)
 pub enum ConstantEnum {
   ConstantInt(ConstantInt)
   ConstantFP(ConstantFP)
@@ -709,15 +720,16 @@ pub enum ConstantEnum {
   ConstantVector(ConstantVector)
   ConstantString(ConstantString)
   ConstantStruct(ConstantStruct)
-} derive(Eq)
+}
 pub fn ConstantEnum::equal(Self, Self) -> Bool
 pub fn ConstantEnum::not_equal(Self, Self) -> Bool
 
+#derive(Eq)
 pub struct ConstantFP {
   uid : UInt64
   vty : &FPType
   value : Double
-} derive(Eq)
+}
 pub fn ConstantFP::add(Self, Self) -> Self raise LLVMValueError
 pub fn ConstantFP::addUser(Self, &User) -> Unit
 pub fn ConstantFP::asConstantEnum(Self) -> ConstantEnum
@@ -763,11 +775,12 @@ pub impl Constant for ConstantFP
 pub impl Value for ConstantFP
 pub impl Show for ConstantFP
 
+#derive(Eq)
 pub struct ConstantInt {
   uid : UInt64
   vty : &IntegerType
   value : Int64
-} derive(Eq)
+}
 pub fn ConstantInt::add(Self, Self) -> Self raise LLVMValueError
 pub fn ConstantInt::addUser(Self, &User) -> Unit
 pub fn ConstantInt::asConstantEnum(Self) -> ConstantEnum
@@ -824,10 +837,11 @@ pub impl Constant for ConstantInt
 pub impl Value for ConstantInt
 pub impl Show for ConstantInt
 
+#derive(Eq)
 pub struct ConstantPointerNull {
   uid : UInt64
   vty : PointerType
-} derive(Eq)
+}
 pub fn ConstantPointerNull::addUser(Self, &User) -> Unit
 pub fn ConstantPointerNull::asConstantEnum(Self) -> ConstantEnum
 pub fn ConstantPointerNull::asValueEnum(Self) -> ValueEnum
@@ -859,11 +873,12 @@ pub impl Constant for ConstantPointerNull
 pub impl Value for ConstantPointerNull
 pub impl Show for ConstantPointerNull
 
+#derive(Eq)
 pub struct ConstantString {
   uid : UInt64
   vty : ArrayType
   data : String
-} derive(Eq)
+}
 pub fn ConstantString::addUser(Self, &User) -> Unit
 pub fn ConstantString::asConstantEnum(Self) -> ConstantEnum
 pub fn ConstantString::asValueEnum(Self) -> ValueEnum
@@ -895,11 +910,12 @@ pub impl Constant for ConstantString
 pub impl Value for ConstantString
 pub impl Show for ConstantString
 
+#derive(Eq)
 pub struct ConstantStruct {
   uid : UInt64
   vty : StructType
   elements : Array[&Constant]
-} derive(Eq)
+}
 pub fn ConstantStruct::addUser(Self, &User) -> Unit
 pub fn ConstantStruct::asConstantEnum(Self) -> ConstantEnum
 pub fn ConstantStruct::asValueEnum(Self) -> ValueEnum
@@ -936,11 +952,12 @@ pub impl Constant for ConstantStruct
 pub impl Value for ConstantStruct
 pub impl Show for ConstantStruct
 
+#derive(Eq)
 pub struct ConstantVector {
   uid : UInt64
   vty : VectorType
   data : @either.Either[Array[&Constant], NumberArrayEnum]
-} derive(Eq)
+}
 pub fn ConstantVector::addUser(Self, &User) -> Unit
 pub fn ConstantVector::asConstantEnum(Self) -> ConstantEnum
 pub fn ConstantVector::asValueEnum(Self) -> ValueEnum
@@ -1067,7 +1084,8 @@ pub fn DataLayout::getStructTypeOffset(Self, StructType, Int32) -> Int32
 pub fn DataLayout::getTypeAllocSize(Self, &Type) -> Int32
 pub fn DataLayout::getTypeAllocSizeInBits(Self, &Type) -> Int32
 
-pub struct DoubleArray(Array[Double]) derive(Eq, Hash)
+#derive(Eq, Hash)
+pub struct DoubleArray(Array[Double])
 pub fn DoubleArray::equal(Self, Self) -> Bool
 pub fn DoubleArray::from(Array[Double]) -> Self
 pub fn DoubleArray::hash(Self) -> Int32
@@ -1079,9 +1097,10 @@ pub fn DoubleArray::output(Self, &Logger) -> Unit
 pub fn DoubleArray::to_string(Self) -> String
 pub impl Show for DoubleArray
 
+#derive(Eq, Hash)
 pub struct DoubleType {
   ctx : Context
-} derive(Eq, Hash)
+}
 pub fn DoubleType::asFPTypeEnum(Self) -> FPTypeEnum
 pub fn DoubleType::asPrimitiveTypeEnum(Self) -> PrimitiveTypeEnum
 pub fn DoubleType::asTypeEnum(Self) -> TypeEnum
@@ -1327,9 +1346,10 @@ pub impl User for FNegInst
 pub impl Value for FNegInst
 pub impl Show for FNegInst
 
+#derive(Eq, Hash)
 pub struct FP128Type {
   ctx : Context
-} derive(Eq, Hash)
+}
 pub fn FP128Type::asFPTypeEnum(Self) -> FPTypeEnum
 pub fn FP128Type::asPrimitiveTypeEnum(Self) -> PrimitiveTypeEnum
 pub fn FP128Type::asTypeEnum(Self) -> TypeEnum
@@ -1376,13 +1396,14 @@ pub impl PrimitiveType for FP128Type
 pub impl Type for FP128Type
 pub impl Show for FP128Type
 
+#derive(Eq)
 pub enum FPTypeEnum {
   HalfType(HalfType)
   BFloatType(BFloatType)
   FloatType(FloatType)
   DoubleType(DoubleType)
   FP128Type(FP128Type)
-} derive(Eq)
+}
 pub fn FPTypeEnum::asFPTypeClass(Self) -> &FPType
 pub fn FPTypeEnum::asTypeClass(Self) -> &Type
 pub fn FPTypeEnum::equal(Self, Self) -> Bool
@@ -1393,6 +1414,7 @@ pub fn FPTypeEnum::output(Self, &Logger) -> Unit
 pub fn FPTypeEnum::to_string(Self) -> String
 pub impl Show for FPTypeEnum
 
+#derive(Eq, Hash)
 pub(all) enum FastMathFlag {
   AllowReassoc
   NoNaNs
@@ -1401,7 +1423,7 @@ pub(all) enum FastMathFlag {
   AllowReciprocal
   AllowContract
   ApproxFunc
-} derive(Eq, Hash)
+}
 pub fn FastMathFlag::equal(Self, Self) -> Bool
 pub fn FastMathFlag::hash(Self) -> Int32
 pub fn FastMathFlag::hash_combine(Self, Hasher) -> Unit
@@ -1410,7 +1432,8 @@ pub fn FastMathFlag::output(Self, &Logger) -> Unit
 pub fn FastMathFlag::to_string(Self) -> String
 pub impl Show for FastMathFlag
 
-pub struct FloatArray(Array[Float]) derive(Eq, Hash)
+#derive(Eq, Hash)
+pub struct FloatArray(Array[Float])
 pub fn FloatArray::equal(Self, Self) -> Bool
 pub fn FloatArray::from(Array[Float]) -> Self
 pub fn FloatArray::hash(Self) -> Int32
@@ -1444,9 +1467,10 @@ pub fn FloatPredicate::output(Self, &Logger) -> Unit
 pub fn FloatPredicate::to_string(Self) -> String
 pub impl Show for FloatPredicate
 
+#derive(Eq, Hash)
 pub struct FloatType {
   ctx : Context
-} derive(Eq, Hash)
+}
 pub fn FloatType::asFPTypeEnum(Self) -> FPTypeEnum
 pub fn FloatType::asPrimitiveTypeEnum(Self) -> PrimitiveTypeEnum
 pub fn FloatType::asTypeEnum(Self) -> TypeEnum
@@ -1493,7 +1517,8 @@ pub impl PrimitiveType for FloatType
 pub impl Type for FloatType
 pub impl Show for FloatType
 
-type FloatingEnum derive(Eq, Hash)
+#derive(Eq, Hash)
+type FloatingEnum
 pub fn FloatingEnum::equal(Self, Self) -> Bool
 pub fn FloatingEnum::hash(Self) -> Int32
 pub fn FloatingEnum::hash_combine(Self, Hasher) -> Unit
@@ -1502,6 +1527,7 @@ pub fn FloatingEnum::output(Self, &Logger) -> Unit
 pub fn FloatingEnum::to_string(Self) -> String
 pub impl Show for FloatingEnum
 
+#derive(Eq, Hash)
 pub(all) enum FnAttr {
   AllocKind(Int32)
   AllocSize(Int32)
@@ -1571,7 +1597,7 @@ pub(all) enum FnAttr {
   CoroElideSafe
   DenormalFPMath
   DenormalFPMathF32
-} derive(Eq, Hash)
+}
 pub fn FnAttr::equal(Self, Self) -> Bool
 pub fn FnAttr::hash(Self) -> Int32
 pub fn FnAttr::hash_combine(Self, Hasher) -> Unit
@@ -1655,12 +1681,13 @@ pub impl Value for Function
 pub impl Eq for Function
 pub impl Show for Function
 
+#derive(Eq, Hash)
 pub struct FunctionType {
   ctx : Context
   returnType : &Type
   paramTypes : Array[&Type]
   isVarArg : Bool
-} derive(Eq, Hash)
+}
 pub fn FunctionType::asAbstractTypeEnum(Self) -> AbstractTypeEnum
 pub fn FunctionType::asTypeEnum(Self) -> TypeEnum
 pub fn FunctionType::canLosslesslyBitCastTo(Self, &Type) -> Bool
@@ -1877,9 +1904,10 @@ pub impl GlobalValue for GlobalVariable
 pub impl Value for GlobalVariable
 pub impl Show for GlobalVariable
 
+#derive(Eq, Hash)
 pub struct HalfType {
   ctx : Context
-} derive(Eq, Hash)
+}
 pub fn HalfType::asFPTypeEnum(Self) -> FPTypeEnum
 pub fn HalfType::asPrimitiveTypeEnum(Self) -> PrimitiveTypeEnum
 pub fn HalfType::asTypeEnum(Self) -> TypeEnum
@@ -2173,7 +2201,8 @@ pub enum InstEnum {
   CallInst(CallInst)
 }
 
-pub struct Int16Array(Array[Int16]) derive(Eq, Hash)
+#derive(Eq, Hash)
+pub struct Int16Array(Array[Int16])
 pub fn Int16Array::equal(Self, Self) -> Bool
 pub fn Int16Array::from(Array[Int16]) -> Self
 pub fn Int16Array::hash(Self) -> Int32
@@ -2185,9 +2214,10 @@ pub fn Int16Array::output(Self, &Logger) -> Unit
 pub fn Int16Array::to_string(Self) -> String
 pub impl Show for Int16Array
 
+#derive(Eq, Hash)
 pub struct Int16Type {
   ctx : Context
-} derive(Eq, Hash)
+}
 pub fn Int16Type::asIntegerTypeEnum(Self) -> IntegerTypeEnum
 pub fn Int16Type::asPrimitiveTypeEnum(Self) -> PrimitiveTypeEnum
 pub fn Int16Type::asTypeEnum(Self) -> TypeEnum
@@ -2236,9 +2266,10 @@ pub impl PrimitiveType for Int16Type
 pub impl Type for Int16Type
 pub impl Show for Int16Type
 
+#derive(Eq, Hash)
 pub struct Int1Type {
   ctx : Context
-} derive(Eq, Hash)
+}
 pub fn Int1Type::asIntegerTypeEnum(Self) -> IntegerTypeEnum
 pub fn Int1Type::asPrimitiveTypeEnum(Self) -> PrimitiveTypeEnum
 pub fn Int1Type::asTypeEnum(Self) -> TypeEnum
@@ -2287,7 +2318,8 @@ pub impl PrimitiveType for Int1Type
 pub impl Type for Int1Type
 pub impl Show for Int1Type
 
-pub struct Int32Array(Array[Int32]) derive(Eq, Hash)
+#derive(Eq, Hash)
+pub struct Int32Array(Array[Int32])
 pub fn Int32Array::equal(Self, Self) -> Bool
 pub fn Int32Array::from(Array[Int32]) -> Self
 pub fn Int32Array::hash(Self) -> Int32
@@ -2299,9 +2331,10 @@ pub fn Int32Array::output(Self, &Logger) -> Unit
 pub fn Int32Array::to_string(Self) -> String
 pub impl Show for Int32Array
 
+#derive(Eq, Hash)
 pub struct Int32Type {
   ctx : Context
-} derive(Eq, Hash)
+}
 pub fn Int32Type::asIntegerTypeEnum(Self) -> IntegerTypeEnum
 pub fn Int32Type::asPrimitiveTypeEnum(Self) -> PrimitiveTypeEnum
 pub fn Int32Type::asTypeEnum(Self) -> TypeEnum
@@ -2350,7 +2383,8 @@ pub impl PrimitiveType for Int32Type
 pub impl Type for Int32Type
 pub impl Show for Int32Type
 
-pub struct Int64Array(Array[Int64]) derive(Eq, Hash)
+#derive(Eq, Hash)
+pub struct Int64Array(Array[Int64])
 pub fn Int64Array::equal(Self, Self) -> Bool
 pub fn Int64Array::from(Array[Int64]) -> Self
 pub fn Int64Array::hash(Self) -> Int32
@@ -2362,9 +2396,10 @@ pub fn Int64Array::output(Self, &Logger) -> Unit
 pub fn Int64Array::to_string(Self) -> String
 pub impl Show for Int64Array
 
+#derive(Eq, Hash)
 pub struct Int64Type {
   ctx : Context
-} derive(Eq, Hash)
+}
 pub fn Int64Type::asIntegerTypeEnum(Self) -> IntegerTypeEnum
 pub fn Int64Type::asPrimitiveTypeEnum(Self) -> PrimitiveTypeEnum
 pub fn Int64Type::asTypeEnum(Self) -> TypeEnum
@@ -2413,7 +2448,8 @@ pub impl PrimitiveType for Int64Type
 pub impl Type for Int64Type
 pub impl Show for Int64Type
 
-pub struct Int8Array(Array[@int8.Int8]) derive(Eq, Hash)
+#derive(Eq, Hash)
+pub struct Int8Array(Array[@int8.Int8])
 pub fn Int8Array::equal(Self, Self) -> Bool
 pub fn Int8Array::from(Array[@int8.Int8]) -> Self
 pub fn Int8Array::hash(Self) -> Int32
@@ -2425,9 +2461,10 @@ pub fn Int8Array::output(Self, &Logger) -> Unit
 pub fn Int8Array::to_string(Self) -> String
 pub impl Show for Int8Array
 
+#derive(Eq, Hash)
 pub struct Int8Type {
   ctx : Context
-} derive(Eq, Hash)
+}
 pub fn Int8Type::asIntegerTypeEnum(Self) -> IntegerTypeEnum
 pub fn Int8Type::asPrimitiveTypeEnum(Self) -> PrimitiveTypeEnum
 pub fn Int8Type::asTypeEnum(Self) -> TypeEnum
@@ -2492,13 +2529,14 @@ pub fn IntPredicate::output(Self, &Logger) -> Unit
 pub fn IntPredicate::to_string(Self) -> String
 pub impl Show for IntPredicate
 
+#derive(Eq, Hash)
 pub enum IntegerTypeEnum {
   Int1Type(Int1Type)
   Int8Type(Int8Type)
   Int16Type(Int16Type)
   Int32Type(Int32Type)
   Int64Type(Int64Type)
-} derive(Eq, Hash)
+}
 pub fn IntegerTypeEnum::asIntegerTypeClass(Self) -> &IntegerType
 pub fn IntegerTypeEnum::asTypeClass(Self) -> &Type
 pub fn IntegerTypeEnum::equal(Self, Self) -> Bool
@@ -2512,9 +2550,10 @@ pub impl Show for IntegerTypeEnum
 
 type LLVMContextImpl
 
+#derive(Eq, Hash)
 pub struct LabelType {
   ctx : Context
-} derive(Eq, Hash)
+}
 pub fn LabelType::asAbstractTypeEnum(Self) -> AbstractTypeEnum
 pub fn LabelType::asTypeEnum(Self) -> TypeEnum
 pub fn LabelType::canLosslesslyBitCastTo(Self, &Type) -> Bool
@@ -2663,9 +2702,10 @@ pub enum MetadataEnum {
   MDNode(MDNode)
 }
 
+#derive(Eq, Hash)
 pub struct MetadataType {
   ctx : Context
-} derive(Eq, Hash)
+}
 pub fn MetadataType::asAbstractTypeEnum(Self) -> AbstractTypeEnum
 pub fn MetadataType::asTypeEnum(Self) -> TypeEnum
 pub fn MetadataType::canLosslesslyBitCastTo(Self, &Type) -> Bool
@@ -2731,6 +2771,7 @@ pub fn Module::output(Self, &Logger) -> Unit
 pub fn Module::to_string(Self) -> String
 pub impl Show for Module
 
+#derive(Eq, Hash)
 pub enum NumberArrayEnum {
   Int8Array(Int8Array)
   Int16Array(Int16Array)
@@ -2742,7 +2783,7 @@ pub enum NumberArrayEnum {
   UInt64Array(UInt64Array)
   FloatArray(FloatArray)
   DoubleArray(DoubleArray)
-} derive(Eq, Hash)
+}
 pub fn NumberArrayEnum::equal(Self, Self) -> Bool
 pub fn NumberArrayEnum::hash(Self) -> Int32
 pub fn NumberArrayEnum::hash_combine(Self, Hasher) -> Unit
@@ -2820,6 +2861,7 @@ pub impl User for PHINode
 pub impl Value for PHINode
 pub impl Show for PHINode
 
+#derive(Eq, Hash)
 pub(all) enum ParamAttr {
   Alignment(Int32)
   AllocAlign
@@ -2856,7 +2898,7 @@ pub(all) enum ParamAttr {
   Writable
   WriteOnly
   ZExt
-} derive(Eq, Hash)
+}
 pub fn ParamAttr::equal(Self, Self) -> Bool
 pub fn ParamAttr::hash(Self) -> Int32
 pub fn ParamAttr::hash_combine(Self, Hasher) -> Unit
@@ -2865,10 +2907,11 @@ pub fn ParamAttr::output(Self, &Logger) -> Unit
 pub fn ParamAttr::to_string(Self) -> String
 pub impl Show for ParamAttr
 
+#derive(Eq, Hash)
 pub struct PointerType {
   ctx : Context
   addressSpace : AddressSpace
-} derive(Eq, Hash)
+}
 pub fn PointerType::asTypeEnum(Self) -> TypeEnum
 pub fn PointerType::canLosslesslyBitCastTo(Self, &Type) -> Bool
 pub fn PointerType::equal(Self, Self) -> Bool
@@ -2911,6 +2954,7 @@ pub fn PointerType::tryAsPrimitiveTypeEnum(Self) -> PrimitiveTypeEnum?
 pub impl Type for PointerType
 pub impl Show for PointerType
 
+#derive(Eq)
 pub enum PrimitiveTypeEnum {
   HalfType(HalfType)
   BFloatType(BFloatType)
@@ -2922,7 +2966,7 @@ pub enum PrimitiveTypeEnum {
   Int16Type(Int16Type)
   Int32Type(Int32Type)
   Int64Type(Int64Type)
-} derive(Eq)
+}
 pub fn PrimitiveTypeEnum::equal(Self, Self) -> Bool
 pub fn PrimitiveTypeEnum::getBitWidth(Self) -> Int32
 pub fn PrimitiveTypeEnum::not_equal(Self, Self) -> Bool
@@ -2930,6 +2974,7 @@ pub fn PrimitiveTypeEnum::output(Self, &Logger) -> Unit
 pub fn PrimitiveTypeEnum::to_string(Self) -> String
 pub impl Show for PrimitiveTypeEnum
 
+#derive(Eq, Hash)
 pub(all) enum RetAttr {
   Alignment(Int32)
   NoUndef
@@ -2943,7 +2988,7 @@ pub(all) enum RetAttr {
   SExt
   StackAlignment(Int32)
   ZExt
-} derive(Eq, Hash)
+}
 pub fn RetAttr::equal(Self, Self) -> Bool
 pub fn RetAttr::hash(Self) -> Int32
 pub fn RetAttr::hash_combine(Self, Hasher) -> Unit
@@ -3011,11 +3056,12 @@ pub impl User for ReturnInst
 pub impl Value for ReturnInst
 pub impl Show for ReturnInst
 
+#derive(Eq, Hash)
 pub struct ScalableVectorType {
   ctx : Context
   elementType : &Type
   elementCount : Int32
-} derive(Eq, Hash)
+}
 pub fn ScalableVectorType::asAggregateTypeEnum(Self) -> AggregateTypeEnum
 pub fn ScalableVectorType::asTypeEnum(Self) -> TypeEnum
 pub fn ScalableVectorType::canLosslesslyBitCastTo(Self, &Type) -> Bool
@@ -3134,7 +3180,8 @@ pub enum SetSymbolResult {
   DuplicateName(&Value)
 }
 
-type SignedEnum derive(Eq, Hash)
+#derive(Eq, Hash)
+type SignedEnum
 pub fn SignedEnum::equal(Self, Self) -> Bool
 pub fn SignedEnum::hash(Self) -> Int32
 pub fn SignedEnum::hash_combine(Self, Hasher) -> Unit
@@ -3210,11 +3257,12 @@ pub impl User for StoreInst
 pub impl Value for StoreInst
 pub impl Show for StoreInst
 
+#derive(Hash)
 pub struct StructType {
   ctx : Context
   elements : Array[&Type]
   // private fields
-} derive(Hash)
+}
 pub fn StructType::asAggregateTypeEnum(Self) -> AggregateTypeEnum
 pub fn StructType::asTypeEnum(Self) -> TypeEnum
 pub fn StructType::body_str(Self) -> String
@@ -3345,9 +3393,10 @@ pub fn TailCallKind::output(Self, &Logger) -> Unit
 pub fn TailCallKind::to_string(Self) -> String
 pub impl Show for TailCallKind
 
+#derive(Eq, Hash)
 pub struct TokenType {
   ctx : Context
-} derive(Eq, Hash)
+}
 pub fn TokenType::asAbstractTypeEnum(Self) -> AbstractTypeEnum
 pub fn TokenType::asTypeEnum(Self) -> TypeEnum
 pub fn TokenType::canLosslesslyBitCastTo(Self, &Type) -> Bool
@@ -3390,6 +3439,7 @@ pub impl AbstractType for TokenType
 pub impl Type for TokenType
 pub impl Show for TokenType
 
+#derive(Eq, Hash)
 pub enum TypeEnum {
   HalfType(HalfType)
   BFloatType(BFloatType)
@@ -3411,7 +3461,7 @@ pub enum TypeEnum {
   VectorType(VectorType)
   ScalableVectorType(ScalableVectorType)
   PointerType(PointerType)
-} derive(Eq, Hash)
+}
 pub fn TypeEnum::asTypeClass(Self) -> &Type
 pub fn TypeEnum::equal(Self, Self) -> Bool
 pub fn TypeEnum::hash(Self) -> Int32
@@ -3421,9 +3471,10 @@ pub fn TypeEnum::output(Self, &Logger) -> Unit
 pub fn TypeEnum::to_string(Self) -> String
 pub impl Show for TypeEnum
 
+#derive(Eq)
 pub struct TypeSize {
   // private fields
-} derive(Eq)
+}
 pub fn TypeSize::equal(Self, Self) -> Bool
 pub fn TypeSize::getFixed(UInt64) -> Self
 pub fn TypeSize::getFixedValue(Self) -> UInt64?
@@ -3435,7 +3486,8 @@ pub fn TypeSize::isScalable(Self) -> Bool
 pub fn TypeSize::isZero(Self) -> Bool
 pub fn TypeSize::not_equal(Self, Self) -> Bool
 
-pub struct UInt16Array(Array[UInt16]) derive(Eq, Hash)
+#derive(Eq, Hash)
+pub struct UInt16Array(Array[UInt16])
 pub fn UInt16Array::equal(Self, Self) -> Bool
 pub fn UInt16Array::from(Array[UInt16]) -> Self
 pub fn UInt16Array::hash(Self) -> Int32
@@ -3447,7 +3499,8 @@ pub fn UInt16Array::output(Self, &Logger) -> Unit
 pub fn UInt16Array::to_string(Self) -> String
 pub impl Show for UInt16Array
 
-pub struct UInt32Array(Array[UInt32]) derive(Eq, Hash)
+#derive(Eq, Hash)
+pub struct UInt32Array(Array[UInt32])
 pub fn UInt32Array::equal(Self, Self) -> Bool
 pub fn UInt32Array::from(Array[UInt32]) -> Self
 pub fn UInt32Array::hash(Self) -> Int32
@@ -3459,7 +3512,8 @@ pub fn UInt32Array::output(Self, &Logger) -> Unit
 pub fn UInt32Array::to_string(Self) -> String
 pub impl Show for UInt32Array
 
-pub struct UInt64Array(Array[UInt64]) derive(Eq, Hash)
+#derive(Eq, Hash)
+pub struct UInt64Array(Array[UInt64])
 pub fn UInt64Array::equal(Self, Self) -> Bool
 pub fn UInt64Array::from(Array[UInt64]) -> Self
 pub fn UInt64Array::hash(Self) -> Int32
@@ -3471,7 +3525,8 @@ pub fn UInt64Array::output(Self, &Logger) -> Unit
 pub fn UInt64Array::to_string(Self) -> String
 pub impl Show for UInt64Array
 
-pub struct UInt8Array(Array[@uint8.UInt8]) derive(Eq, Hash)
+#derive(Eq, Hash)
+pub struct UInt8Array(Array[@uint8.UInt8])
 pub fn UInt8Array::equal(Self, Self) -> Bool
 pub fn UInt8Array::from(Array[@uint8.UInt8]) -> Self
 pub fn UInt8Array::hash(Self) -> Int32
@@ -3483,7 +3538,8 @@ pub fn UInt8Array::output(Self, &Logger) -> Unit
 pub fn UInt8Array::to_string(Self) -> String
 pub impl Show for UInt8Array
 
-type UnSignedEnum derive(Eq, Hash)
+#derive(Eq, Hash)
+type UnSignedEnum
 pub fn UnSignedEnum::equal(Self, Self) -> Bool
 pub fn UnSignedEnum::hash(Self) -> Int32
 pub fn UnSignedEnum::hash_combine(Self, Hasher) -> Unit
@@ -3509,7 +3565,8 @@ pub fn UnnamedAddr::output(Self, &Logger) -> Unit
 pub fn UnnamedAddr::to_string(Self) -> String
 pub impl Show for UnnamedAddr
 
-type UserBase derive(Eq)
+#derive(Eq)
+type UserBase
 pub fn UserBase::equal(Self, Self) -> Bool
 pub fn UserBase::not_equal(Self, Self) -> Bool
 
@@ -3533,7 +3590,8 @@ pub enum UserEnum {
 }
 pub fn UserEnum::asUserClass(Self) -> &User
 
-type ValueBase derive(Eq)
+#derive(Eq)
+type ValueBase
 pub fn ValueBase::equal(Self, Self) -> Bool
 pub fn ValueBase::not_equal(Self, Self) -> Bool
 
@@ -3573,11 +3631,12 @@ pub fn ValueEnum::tryAsConstantEnum(Self) -> ConstantEnum?
 pub fn ValueEnum::tryAsInstEnum(Self) -> InstEnum?
 pub fn ValueEnum::tryAsUserEnum(Self) -> UserEnum?
 
+#derive(Eq, Hash)
 pub struct VectorType {
   ctx : Context
   elementType : &Type
   elementCount : Int32
-} derive(Eq, Hash)
+}
 pub fn VectorType::asAggregateTypeEnum(Self) -> AggregateTypeEnum
 pub fn VectorType::asTypeEnum(Self) -> TypeEnum
 pub fn VectorType::canLosslesslyBitCastTo(Self, &Type) -> Bool
@@ -3632,9 +3691,10 @@ pub fn Visibility::output(Self, &Logger) -> Unit
 pub fn Visibility::to_string(Self) -> String
 pub impl Show for Visibility
 
+#derive(Eq, Hash)
 pub struct VoidType {
   ctx : Context
-} derive(Eq, Hash)
+}
 pub fn VoidType::asAbstractTypeEnum(Self) -> AbstractTypeEnum
 pub fn VoidType::asTypeEnum(Self) -> TypeEnum
 pub fn VoidType::canLosslesslyBitCastTo(Self, &Type) -> Bool

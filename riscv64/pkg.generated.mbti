@@ -28,6 +28,7 @@ pub fn MIRToRiscvError::to_string(Self) -> String
 pub impl Show for MIRToRiscvError
 
 // Types and methods
+#derive(Compare, Eq, Hash)
 pub(all) enum FReg {
   Ft0
   Ft1
@@ -61,7 +62,7 @@ pub(all) enum FReg {
   Ft9
   Ft10
   Ft11
-} derive(Compare, Eq, Hash)
+}
 pub fn FReg::compare(Self, Self) -> Int32
 pub fn FReg::equal(Self, Self) -> Bool
 pub fn FReg::hash(Self) -> Int32
@@ -75,10 +76,11 @@ pub fn FReg::output(Self, &Logger) -> Unit
 pub fn FReg::to_string(Self) -> String
 pub impl Show for FReg
 
+#derive(Compare, Eq, Hash)
 pub(all) struct Mem {
   base : Reg
   offset : Int64
-} derive(Compare, Eq, Hash)
+}
 pub fn Mem::compare(Self, Self) -> Int32
 pub fn Mem::equal(Self, Self) -> Bool
 pub fn Mem::hash(Self) -> Int32
@@ -92,6 +94,7 @@ pub fn Mem::output(Self, &Logger) -> Unit
 pub fn Mem::to_string(Self) -> String
 pub impl Show for Mem
 
+#derive(Compare, Eq, Hash)
 pub(all) enum Reg {
   Zero
   Ra
@@ -125,7 +128,7 @@ pub(all) enum Reg {
   T4
   T5
   T6
-} derive(Compare, Eq, Hash)
+}
 pub fn Reg::compare(Self, Self) -> Int32
 pub fn Reg::equal(Self, Self) -> Bool
 pub fn Reg::hash(Self) -> Int32

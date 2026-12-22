@@ -170,6 +170,7 @@ pub fn AArch64Module::output(Self, &Logger) -> Unit
 pub fn AArch64Module::to_string(Self) -> String
 pub impl Show for AArch64Module
 
+#derive(Compare, Eq, Hash)
 pub(all) enum FReg {
   D0
   D1
@@ -235,7 +236,7 @@ pub(all) enum FReg {
   S29
   S30
   S31
-} derive(Compare, Eq, Hash)
+}
 pub fn FReg::compare(Self, Self) -> Int32
 pub fn FReg::equal(Self, Self) -> Bool
 pub fn FReg::hash(Self) -> Int32
@@ -249,10 +250,11 @@ pub fn FReg::output(Self, &Logger) -> Unit
 pub fn FReg::to_string(Self) -> String
 pub impl Show for FReg
 
+#derive(Compare, Eq, Hash)
 pub(all) struct Mem {
   base : Reg
   offset : Int64
-} derive(Compare, Eq, Hash)
+}
 pub fn Mem::compare(Self, Self) -> Int32
 pub fn Mem::equal(Self, Self) -> Bool
 pub fn Mem::hash(Self) -> Int32
@@ -266,6 +268,7 @@ pub fn Mem::output(Self, &Logger) -> Unit
 pub fn Mem::to_string(Self) -> String
 pub impl Show for Mem
 
+#derive(Compare, Eq, Hash)
 pub(all) enum Reg {
   X0
   X1
@@ -300,7 +303,7 @@ pub(all) enum Reg {
   X30
   SP
   XZR
-} derive(Compare, Eq, Hash)
+}
 pub fn Reg::compare(Self, Self) -> Int32
 pub fn Reg::equal(Self, Self) -> Bool
 pub fn Reg::hash(Self) -> Int32
@@ -315,6 +318,7 @@ pub fn Reg::to_string(Self) -> String
 pub fn Reg::to_wreg(Self) -> WReg
 pub impl Show for Reg
 
+#derive(Compare, Eq, Hash)
 pub(all) enum WReg {
   W0
   W1
@@ -348,7 +352,7 @@ pub(all) enum WReg {
   W29
   W30
   WZR
-} derive(Compare, Eq, Hash)
+}
 pub fn WReg::compare(Self, Self) -> Int32
 pub fn WReg::equal(Self, Self) -> Bool
 pub fn WReg::hash(Self) -> Int32
