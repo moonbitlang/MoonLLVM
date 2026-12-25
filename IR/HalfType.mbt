@@ -3,9 +3,10 @@
 // ====================================================================
 
 ///|
+#derive(Eq, Hash)
 pub struct HalfType {
   ctx : Context
-} derive(Eq, Hash)
+}
 
 ///|
 /// Create a HalfType.

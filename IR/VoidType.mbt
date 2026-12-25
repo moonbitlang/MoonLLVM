@@ -4,9 +4,10 @@
 
 ///|
 /// VoidType
+#derive(Eq, Hash)
 pub struct VoidType {
   ctx : Context
-} derive(Eq, Hash)
+}
 
 ///|
 /// Create a VoidTy.

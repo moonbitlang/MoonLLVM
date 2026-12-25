@@ -1,4 +1,5 @@
 ///|
+#derive(Eq)
 pub(all) enum IBinaryOpCode {
   Add
   Sub
@@ -11,7 +12,7 @@ pub(all) enum IBinaryOpCode {
   Shl
   LShr
   AShr
-} derive(Eq)
+}
 
 ///|
 pub fn IBinaryOpCode::is_commutative(self : Self) -> Bool {
@@ -41,9 +42,10 @@ pub impl Show for IBinaryOpCode with fn output(self, logger) {
 }
 
 ///|
+#derive(Eq)
 pub(all) enum IUnaryOpCode {
   Not
-} derive(Eq)
+}
 
 ///|
 pub impl Show for IUnaryOpCode with fn output(self, logger) {
@@ -54,6 +56,7 @@ pub impl Show for IUnaryOpCode with fn output(self, logger) {
 }
 
 ///|
+#derive(Eq)
 pub(all) enum ICmpOpCode {
   Eq
   Ne
@@ -65,7 +68,7 @@ pub(all) enum ICmpOpCode {
   Geu
   Ltu
   Leu
-} derive(Eq)
+}
 
 ///|
 pub impl Show for ICmpOpCode with fn output(self, logger) {
@@ -85,6 +88,7 @@ pub impl Show for ICmpOpCode with fn output(self, logger) {
 }
 
 ///|
+#derive(Eq)
 pub(all) enum BranchOpCode {
   Beq
   Bne
@@ -97,7 +101,7 @@ pub(all) enum BranchOpCode {
   Bltu
   Bleu
   Jmp
-} derive(Eq)
+}
 
 ///|
 pub impl Show for BranchOpCode with fn output(self, logger) {
@@ -118,13 +122,14 @@ pub impl Show for BranchOpCode with fn output(self, logger) {
 }
 
 ///|
+#derive(Eq)
 pub(all) enum FBinaryOpCode {
   FAdd
   FSub
   FMul
   FDiv
   FRem
-} derive(Eq)
+}
 
 ///|
 pub fn FBinaryOpCode::is_commutative(self : Self) -> Bool {
@@ -147,9 +152,10 @@ pub impl Show for FBinaryOpCode with fn output(self, logger) {
 }
 
 ///|
+#derive(Eq)
 pub(all) enum FUnaryOpCode {
   FNeg
-} derive(Eq)
+}
 
 ///|
 pub impl Show for FUnaryOpCode with fn output(self, logger) {
@@ -160,6 +166,7 @@ pub impl Show for FUnaryOpCode with fn output(self, logger) {
 }
 
 ///|
+#derive(Eq)
 pub(all) enum FCmpOpCode {
   Feq
   Fne
@@ -167,7 +174,7 @@ pub(all) enum FCmpOpCode {
   Fge
   Flt
   Fle
-} derive(Eq)
+}
 
 ///|
 pub impl Show for FCmpOpCode with fn output(self, logger) {
@@ -183,6 +190,7 @@ pub impl Show for FCmpOpCode with fn output(self, logger) {
 }
 
 ///|
+#derive(Eq)
 pub(all) enum CastOpCode {
   Trunc(Int32, Int32)
   ZExt(Int32, Int32)
@@ -193,7 +201,7 @@ pub(all) enum CastOpCode {
   FPToUI(Int32, Int32)
   SIToFP(Int32, Int32)
   UIToFP(Int32, Int32)
-} derive(Eq)
+}
 
 ///|
 pub impl Show for CastOpCode with fn output(self, logger) {
@@ -212,6 +220,7 @@ pub impl Show for CastOpCode with fn output(self, logger) {
 }
 
 ///|
+#derive(Eq)
 pub(all) enum OpCode {
   IBinary(IBinaryOpCode, Int32) // Int is the bit width (8, 16, 32, 64)
   IUnary(IUnaryOpCode, Int32) // Int is the bit width (8, 16, 32, 64)
@@ -235,7 +244,7 @@ pub(all) enum OpCode {
   Ret
   Nop
   Intrinsic(String)
-} derive(Eq)
+}
 
 ///|
 pub fn OpCode::is_terminator(self : Self) -> Bool {

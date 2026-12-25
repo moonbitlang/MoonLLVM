@@ -17,11 +17,12 @@
 ///   inspect(vecty.getElementType(), content="i32")
 /// }
 /// ```
+#derive(Eq, Hash)
 pub struct VectorType {
   ctx : Context
   elementType : &Type
   elementCount : Int32
-} derive(Eq, Hash)
+}
 
 ///|
 /// Create a VectorType.

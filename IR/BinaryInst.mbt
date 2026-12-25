@@ -3,6 +3,7 @@
 // =======================================================
 
 ///|
+#derive(Hash, Eq)
 pub enum BinaryOps {
   // Standard binary operators.
   Add
@@ -25,7 +26,7 @@ pub enum BinaryOps {
   And
   Or
   Xor
-} derive(Hash, Eq)
+}
 
 ///|
 pub impl Show for BinaryOps with fn output(self, logger) {
@@ -53,6 +54,7 @@ pub impl Show for BinaryOps with fn output(self, logger) {
 }
 
 ///|
+#derive(Hash, Eq)
 pub enum BinaryOpFlags {
 
   // Only add, sub, mul, and shl
@@ -66,7 +68,7 @@ pub enum BinaryOpFlags {
 
   // Only Or could have Disjoint flag.
   //Disjoint
-} derive(Hash, Eq)
+}
 
 ///|
 pub impl Show for BinaryOpFlags with fn output(self, logger) {
@@ -80,6 +82,7 @@ pub impl Show for BinaryOpFlags with fn output(self, logger) {
 }
 
 ///|
+#derive(Hash, Eq)
 pub(all) enum FastMathFlag {
   AllowReassoc
   NoNaNs
@@ -88,7 +91,7 @@ pub(all) enum FastMathFlag {
   AllowReciprocal
   AllowContract
   ApproxFunc
-} derive(Hash, Eq)
+}
 
 ///|
 pub impl Show for FastMathFlag with fn output(self, logger) {
@@ -201,9 +204,9 @@ fn BinaryInst::newStandardOp(
   guard! lhsTy.tryAsIntTypeEnum() is Some(_)
   let vty = lhsTy
   let uid = valueUIDAssigner.assign()
-  let bb : Ref[BasicBlock?] = Ref::new(None)
-  let prev : Ref[&Instruction?] = Ref::new(None)
-  let next : Ref[&Instruction?] = Ref::new(None)
+  let bb : Ref[BasicBlock?] = Ref(None)
+  let prev : Ref[&Instruction?] = Ref(None)
+  let next : Ref[&Instruction?] = Ref(None)
   let inst = BinaryInst::{
     uid,
     vty,
@@ -217,7 +220,7 @@ fn BinaryInst::newStandardOp(
     next,
     opcode,
     flags,
-    fast_math_flags: Set::new(),
+    fast_math_flags: Set([]),
   }
   lhs.addUser(inst)
   rhs.addUser(inst)
@@ -243,9 +246,9 @@ fn BinaryInst::newFPMathOp(
   guard! lhsTy.tryAsFPTypeEnum() is Some(_)
   let uid = valueUIDAssigner.assign()
   let vty = lhsTy
-  let bb : Ref[BasicBlock?] = Ref::new(None)
-  let prev : Ref[&Instruction?] = Ref::new(None)
-  let next : Ref[&Instruction?] = Ref::new(None)
+  let bb : Ref[BasicBlock?] = Ref(None)
+  let prev : Ref[&Instruction?] = Ref(None)
+  let next : Ref[&Instruction?] = Ref(None)
   let inst = BinaryInst::{
     uid,
     vty,
@@ -258,7 +261,7 @@ fn BinaryInst::newFPMathOp(
     prev,
     next,
     opcode,
-    flags: Set::new(),
+    flags: Set([]),
     fast_math_flags,
   }
   lhs.addUser(inst)

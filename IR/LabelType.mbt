@@ -4,9 +4,10 @@
 
 ///|
 /// LabelTy
+#derive(Eq, Hash)
 pub struct LabelType {
   ctx : Context
-} derive(Eq, Hash)
+}
 
 ///|
 /// Create a LabelTy.

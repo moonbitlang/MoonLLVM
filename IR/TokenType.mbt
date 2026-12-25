@@ -4,9 +4,10 @@
 
 ///|
 /// TokenTy
+#derive(Eq, Hash)
 pub struct TokenType {
   ctx : Context
-} derive(Eq, Hash)
+}
 
 ///|
 /// Create a TokenTy

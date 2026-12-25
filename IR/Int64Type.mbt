@@ -13,9 +13,10 @@
 ///   inspect(ctx.getInt64Ty(), content="i64")
 /// }
 /// ```
+#derive(Eq, Hash)
 pub struct Int64Type {
   ctx : Context
-} derive(Eq, Hash)
+}
 
 ///|
 fn Int64Type::new(ctx : Context) -> Int64Type {

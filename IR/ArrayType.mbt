@@ -17,11 +17,12 @@
 ///   inspect(arrty.getElementType(), content="i32")
 /// }
 /// ```
+#derive(Eq, Hash)
 pub struct ArrayType {
   ctx : Context
   elementType : &Type
   elementCount : Int32
-} derive(Eq, Hash)
+}
 
 ///|
 fn ArrayType::new(

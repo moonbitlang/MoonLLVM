@@ -9,7 +9,8 @@ pub let min_value : UInt8
 // Errors
 
 // Types and methods
-pub struct UInt8(Byte) derive(Compare, Eq, Hash)
+#derive(Compare, Eq, Hash)
+pub struct UInt8(Byte)
 pub fn UInt8::add(Self, Self) -> Self
 pub fn UInt8::compare(Self, Self) -> Int32
 pub fn UInt8::div(Self, Self) -> Self

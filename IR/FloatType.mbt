@@ -4,9 +4,10 @@
 
 ///|
 /// FloatType
+#derive(Eq, Hash)
 pub struct FloatType {
   ctx : Context
-} derive(Eq, Hash)
+}
 
 ///|
 fn FloatType::new(ctx : Context) -> FloatType {

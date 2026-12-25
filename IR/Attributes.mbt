@@ -1,4 +1,5 @@
 ///|
+#derive(Hash, Eq)
 pub(all) enum FnAttr {
   /// Describes behavior of an allocator function in terms of known properties.
   AllocKind(Int32)
@@ -145,12 +146,13 @@ pub(all) enum FnAttr {
   CoroElideSafe
   DenormalFPMath
   DenormalFPMathF32
-} derive(Hash, Eq)
+}
 
 ///|
 ///
 ///  TODO: Initializes is a ConstantRangeListAttr
 ///  TODO: Range is a ConstantRangeAttr
+#derive(Hash, Eq)
 pub(all) enum ParamAttr {
   /// Alignment of parameter (5 bits) stored as log2 of alignment with +1 bias.
   /// 0 means unaligned (different from align(1)).
@@ -225,9 +227,10 @@ pub(all) enum ParamAttr {
   WriteOnly
   /// Zero extended before/after call.
   ZExt
-} derive(Hash, Eq)
+}
 
 ///|
+#derive(Hash, Eq)
 pub(all) enum RetAttr {
   /// Alignment of parameter (5 bits) stored as log2 of alignment with +1 bias.
   /// 0 means unaligned (different from align(1)).
@@ -255,7 +258,7 @@ pub(all) enum RetAttr {
   StackAlignment(Int32)
   /// Zero extended before/after call.
   ZExt
-} derive(Hash, Eq)
+}
 
 ///|
 pub impl Show for FnAttr with fn output(self, logger) {
@@ -402,9 +405,5 @@ struct AttributeSet {
 
 ///|
 fn AttributeSet::new() -> AttributeSet {
-  AttributeSet::{
-    fnAttrs: Set::new(),
-    paramAttrs: Map::new(),
-    retAttrs: Set::new(),
-  }
+  AttributeSet::{ fnAttrs: Set([]), paramAttrs: Map([]), retAttrs: Set([]), }
 }

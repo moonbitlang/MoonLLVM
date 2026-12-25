@@ -4,9 +4,10 @@
 
 ///|
 /// BFloatType
+#derive(Eq, Hash)
 pub struct BFloatType {
   ctx : Context
-} derive(Eq, Hash)
+}
 
 ///|
 fn BFloatType::new(ctx : Context) -> BFloatType {

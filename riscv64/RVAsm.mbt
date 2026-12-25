@@ -1,8 +1,9 @@
 ///|
+#derive(Eq, Compare, Hash)
 pub(all) struct Mem {
   base : Reg
   offset : Int64
-} derive(Eq, Compare, Hash)
+}
 
 ///|
 pub impl Show for Mem with fn output(self, logger) {
@@ -11,6 +12,7 @@ pub impl Show for Mem with fn output(self, logger) {
 }
 
 ///|
+#derive(Eq, Compare, Hash)
 pub(all) enum Reg {
   Zero
   Ra
@@ -44,7 +46,7 @@ pub(all) enum Reg {
   T4
   T5
   T6
-} derive(Eq, Compare, Hash)
+}
 
 ///|
 pub impl Show for Reg with fn output(self, logger) {
@@ -87,6 +89,7 @@ pub impl Show for Reg with fn output(self, logger) {
 
 ///|
 /// RISC-V floating point register
+#derive(Eq, Compare, Hash)
 pub(all) enum FReg {
   Ft0
   Ft1
@@ -120,7 +123,7 @@ pub(all) enum FReg {
   Ft9
   Ft10
   Ft11
-} derive(Eq, Compare, Hash)
+}
 
 ///|
 pub impl Show for FReg with fn output(self, logger) {

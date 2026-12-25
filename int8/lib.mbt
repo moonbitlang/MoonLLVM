@@ -1,5 +1,6 @@
 ///|
-pub struct Int8(Int32) derive(Eq, Hash, Compare)
+#derive(Eq, Hash, Compare)
+pub struct Int8(Int32)
 
 ///|
 pub let max_value : Int8 = 127
